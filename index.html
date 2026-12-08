@@ -1,337 +1,563 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>أكوا جلوبال — كتالوج المنتجات</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b6e99" />
+  <meta
+    name="description"
+    content="أكوا جلوبال لفلاتر المياه وأنظمة التنقية والتركيب والصيانة الدورية في القاهرة والجيزة."
+  />
+  <title>أكوا جلوبال | فلاتر المياه والتركيب والصيانة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b6e99'/%3E%3Cpath fill='%23ffffff' d='M32 12c9 12 16 20 16 28a16 16 0 0 1-32 0c0-8 7-16 16-28z'/%3E%3C/svg%3E"
+  />
+
   <style>
-    :root{
-      --bg:#f4f7fb;
-      --surface:#ffffff;
-      --text:#0f172a;
-      --muted:#64748b;
-      --line:#e2e8f0;
-      --accent:#0284c7;
-      --accent-ink:#ffffff;
-      --radius:14px;
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eaf3f8;
+      --text: #102a43;
+      --muted: #486581;
+      --primary: #0b6e99;
+      --primary-dark: #074f6e;
+      --accent: #0ea5a4;
+      --border: #d9e2ec;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(16, 42, 67, 0.06);
+      --container: 1160px;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;line-height:1.55}
-    img{display:block;max-width:100%}
-    a{color:inherit;text-decoration:none}
 
-    .container{max-width:1200px;margin:0 auto;padding:0 18px}
-
-    /* Header */
-    header.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
-    .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px;font-weight:800}
-    .header-actions{display:flex;align-items:center;gap:10px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
-    .btn:hover{border-color:#cbd5e1}
-    .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-    .btn-primary:hover{opacity:.92}
-
-    /* Hero */
-    .hero{padding:28px 0 12px}
-    .hero-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}
-    .hero h1{margin:0 0 8px;font-size:clamp(22px,3.2vw,32px);line-height:1.25}
-    .hero p{margin:0 0 16px;color:var(--muted);font-size:15px}
-    .hero-visual{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#e0f2fe;border:1px solid var(--line)}
-    .hero-visual img{width:100%;height:100%;object-fit:cover}
-
-    /* Controls */
-    .controls{padding:14px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-    .cats{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
-    .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-    .search-sort{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .input,.select{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;font-family:inherit}
-    .input{min-width:210px}
-    /* Grid */
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:36px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
-    .card:hover{transform:translateY(-2px);border-color:#cbd5e1}
-    .thumb{aspect-ratio:4/3;background:#f1f5f9;overflow:hidden;border-bottom:1px solid var(--line)}
-    .thumb img{width:100%;height:100%;object-fit:cover}
-    .card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-    .cat-tag{background:#f1f5f9;color:var(--text);padding:2px 8px;border-radius:999px;font-weight:600}
-    .title{margin:0;font-size:16px;line-height:1.35}
-    .desc{margin:0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .card-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line)}
-    .price{font-weight:800;font-size:16px;color:var(--text)}
-    .price small{font-weight:500;font-size:12px;color:var(--muted)}
-    .empty{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;text-align:center;color:var(--muted)}
-
-    /* Modal */
-    dialog.modal{width:min(680px,calc(100% - 24px));border:1px solid var(--line);border-radius:16px;padding:0;background:var(--surface);color:var(--text);box-shadow:0 20px 50px rgba(15,23,42,.18)}
-    dialog.modal::backdrop{background:rgba(15,23,42,.48);backdrop-filter:blur(2px)}
-    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-    .modal-head h2{margin:0;font-size:18px}
-    .close-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer}
-    .modal-body{padding:18px;display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
-    .modal-img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#f1f5f9;border:1px solid var(--line)}
-    .modal-img img{width:100%;height:100%;object-fit:cover}
-    .specs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
-    .specs li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
-    .specs span:first-child{color:var(--muted)}
-    .specs span:last-child{font-weight:600}
-
-    /* Footer */
-    footer.site-footer{border-top:1px solid var(--line);background:var(--surface);padding:20px 0;color:var(--muted);font-size:13.5px}
-    .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-
-    @media (max-width:980px){
-      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .hero-box{grid-template-columns:1fr}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
-    @media (max-width:560px){
-      .grid{grid-template-columns:1fr}
-      .modal-body{grid-template-columns:1fr}
-      .input{min-width:0;width:100%}
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeSpeed;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0.5rem 0 1rem;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      content-visibility: auto;
+      contain-intrinsic-size: 280px;
+    }
+
+    .stat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        inset-inline: 0;
+        top: 70px;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark">AG</span>
+      <a href="#" class="brand" aria-label="أكوا جلوبال">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5C16.8 8.8 19.5 12.6 19.5 16a7.5 7.5 0 0 1-15 0c0-3.4 2.7-7.2 7.5-13.5z" />
+          </svg>
+        </span>
         <span>أكوا جلوبال</span>
       </a>
-      <div class="header-actions">
-        <a class="btn btn-primary" href="#catalog">تصفح الكتالوج</a>
-      </div>
+
+      <nav class="nav-links" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#products">الفلاتر والأنظمة</a>
+        <a href="#maintenance">الصيانة والشموع</a>
+        <a href="#booking">حجز فني</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        aria-label="فتح القائمة"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="hero-box">
+      <div class="container hero-grid">
         <div>
-          <h1>كتالوج منتجات أكوا جلوبال</h1>
-          <p>تصفح أحدث المنتجات والموديلات المتوفرة مع تفاصيل المواصفات والأسعار.</p>
-          <a class="btn btn-primary" href="#catalog">ابدأ التصفح</a>
+          <span class="btn btn-outline" style="padding: 0.35rem 0.85rem; font-size: 0.85rem; cursor: default;">
+            خدمة سريعة في القاهرة والجيزة
+          </span>
+          <h1>مياه أنقى وأكثر أمانًا لمنزلك وعملك مع أكوا جلوبال</h1>
+          <p>
+            نوفر أنظمة تنقية المياه المنزلية والتجارية، وتركيب الفلاتر، وتنبيهات تغيير الشموع والصيانة الدورية بدقة وسرعة.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">احجز زيارة فنية الآن</a>
+            <a href="#products" class="btn btn-outline">تصفح الأنظمة</a>
+          </div>
         </div>
-        <div class="hero-visual">
-          <img src="https://placehold.co/800x500/e0f2fe/0369a1?text=Aqua+Global" alt="أكوا جلوبال" />
+
+        <aside class="hero-card" aria-label="ملخص الخدمة">
+          <ul class="stat-list">
+            <li class="stat-item">
+              <span>مراحل التنقية المتاحة</span>
+              <span class="stat-value"><span class="ltr-num">3 / 5 / 7</span> مراحل</span>
+            </li>
+            <li class="stat-item">
+              <span>متوسط وقت التركيب</span>
+              <span class="stat-value"><span class="ltr-num">45</span> دقيقة</span>
+            </li>
+            <li class="stat-item">
+              <span>متابعة الصيانة والشموع</span>
+              <span class="stat-value">تنبيه دوري</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <section id="products" style="padding: 2.5rem 0; content-visibility: auto; contain-intrinsic-size: 520px;">
+      <div class="container">
+        <h2 style="margin: 0 0 0.5rem; font-size: 1.65rem;">الفلاتر والأنظمة</h2>
+        <p style="margin: 0 0 1.5rem; color: var(--muted);">
+          اختر النظام المناسب لطبيعة استخدامك وتغطية المياه في منطقتك.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+          <article class="hero-card">
+            <h3 style="margin: 0 0 0.5rem;">فلتر <span class="ltr-num">3</span> مراحل</h3>
+            <p style="margin: 0 0 1rem; color: var(--muted);">
+              مناسب لإزالة الشوائب والكلور والرواسب وتقليل الطعم والرائحة غير المرغوبة.
+            </p>
+            <button type="button" class="btn btn-outline select-system" data-system="فلتر 3 مراحل">
+              اختيار هذا النظام
+            </button>
+          </article>
+
+          <article class="hero-card">
+            <h3 style="margin: 0 0 0.5rem;">فلتر <span class="ltr-num">5</span> مراحل</h3>
+            <p style="margin: 0 0 1rem; color: var(--muted);">
+              تنقية متقدمة للشرب والطهي مع الحفاظ على التوازن المناسب للمياه اليومية.
+            </p>
+            <button type="button" class="btn btn-outline select-system" data-system="فلتر 5 مراحل">
+              اختيار هذا النظام
+            </button>
+          </article>
+
+          <article class="hero-card">
+            <h3 style="margin: 0 0 0.5rem;">فلتر <span class="ltr-num">7</span> مراحل بالتناضح العكسي</h3>
+            <p style="margin: 0 0 1rem; color: var(--muted);">
+              نظام متكامل لمعالجة الأملاح والشوائب الدقيقة مع مرحلة معادن لتحسين المذاق.
+            </p>
+            <button type="button" class="btn btn-outline select-system" data-system="فلتر 7 مراحل RO">
+              اختيار هذا النظام
+            </button>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="catalog" aria-label="المنتجات">
-      <div class="controls">
-        <div class="cats" id="catChips" role="tablist" aria-label="التصنيفات"></div>
-        <div class="search-sort">
-          <input class="input" id="searchInput" type="search" placeholder="ابحث باسم المنتج أو الوصف..." />
-          <select class="select" id="sortSelect" aria-label="ترتيب المنتجات">
-            <option value="default">الترتيب الافتراضي</option>
-            <option value="price-asc">السعر: من الأقل للأعلى</option>
-            <option value="price-desc">السعر: من الأعلى للأقل</option>
-          </select>
+    <section id="maintenance" style="padding: 2.5rem 0; content-visibility: auto; contain-intrinsic-size: 360px;">
+      <div class="container">
+        <div class="hero-card">
+          <h2 style="margin: 0 0 0.5rem; font-size: 1.55rem;">الصيانة الدورية وتغيير الشموع</h2>
+          <p style="margin: 0 0 1rem; color: var(--muted);">
+            نرتب مواعيد تغيير الشمعات (المرحلة الأولى، الثانية، الثالثة، والمراحل المتقدمة) حسب معدل الاستهلاك للحفاظ على كفاءة الفلتر وضمان نقاء المياه.
+          </p>
+          <ul style="margin: 0; padding-inline-start: 1.25rem; color: var(--text); display: grid; gap: 0.45rem;">
+            <li>فحص ضغط المياه وسلامة التوصيلات أثناء كل زيارة.</li>
+            <li>تغيير الشمعات الأصلية وتسجيل تاريخ الصيانة القادمة.</li>
+            <li>دعم فني سريع لعملاء القاهرة والجيزة.</li>
+          </ul>
         </div>
       </div>
+    </section>
 
-      <div class="grid" id="productsGrid"></div>
+    <section id="booking" style="padding: 2.5rem 0 3.5rem; content-visibility: auto; contain-intrinsic-size: 460px;">
+      <div class="container">
+        <div class="hero-card">
+          <h2 style="margin: 0 0 0.5rem; font-size: 1.55rem;">حجز زيارة تركيب أو صيانة</h2>
+          <p style="margin: 0 0 1.25rem; color: var(--muted);">
+            اترك بياناتك وسيتواصل معك فريق التنسيق لتأكيد الموعد المناسب.
+          </p>
+
+          <form id="bookingForm" style="display: grid; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <label style="display: grid; gap: 0.35rem; font-weight: 600;">
+                <span>الاسم الكامل</span>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder=""
+                  style="padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px;"
+                />
+              </label>
+
+              <label style="display: grid; gap: 0.35rem; font-weight: 600;">
+                <span>رقم الهاتف</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  dir="ltr"
+                  required
+                  placeholder=""
+                  style="padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px; text-align: left;"
+                />
+              </label>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+              <label style="display: grid; gap: 0.35rem; font-weight: 600;">
+                <span>نوع الخدمة أو النظام</span>
+                <select
+                  name="service"
+                  id="serviceSelect"
+                  style="padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px; background: #fff;"
+                >
+                  <option value="فلتر 3 مراحل">فلتر 3 مراحل</option>
+                  <option value="فلتر 5 مراحل">فلتر 5 مراحل</option>
+                  <option value="فلتر 7 مراحل RO">فلتر 7 مراحل RO</option>
+                  <option value="صيانة وتغيير شمعات">صيانة وتغيير شمعات</option>
+                </select>
+              </label>
+
+              <label style="display: grid; gap: 0.35rem; font-weight: 600;">
+                <span>المنطقة</span>
+                <input
+                  type="text"
+                  name="area"
+                  placeholder=""
+                  style="padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 10px;"
+                />
+              </label>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+              <button type="submit" class="btn btn-primary">تأكيد طلب الحجز</button>
+              <div id="bookingStatus" role="status" aria-live="polite" style="font-weight: 700; color: var(--primary);"></div>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
+  <footer
+    id="contact"
+    style="background-color: var(--surface); border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted);"
+  >
+    <div
+      class="container"
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;"
+    >
+      <div>
+        <strong style="color: var(--text); display: block; margin-bottom: 0.25rem;">
+          أكوا جلوبال لفلاتر المياه
+        </strong>
+        <span>التركيب والصيانة الدورية وتغيير الشموع في القاهرة والجيزة.</span>
+      </div>
 
-  <dialog class="modal" id="productModal" aria-labelledby="modalTitle">
-    <div class="modal-head">
-      <h2 id="modalTitle">تفاصيل المنتج</h2>
-      <button class="close-btn" id="closeModal" type="button" aria-label="إغلاق">&times;</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-  </dialog>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>أكوا جلوبال — جميع الحقوق محفوظة</span>
-      <span id="countLabel"></span>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a
+          href="tel:01003637971"
+          class="btn btn-outline"
+          aria-label="اتصال هاتفي"
+        >
+          اتصال: <span class="ltr-num">01003637971</span>
+        </a>
+        <a
+          href="https://wa.me/201556875009"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          aria-label="تواصل عبر واتساب"
+        >
+          واتساب: <span class="ltr-num">01556875009</span>
+        </a>
+      </div>
     </div>
   </footer>
-  <script id="catalog-data" type="application/json">
-  [
-    {
-      "id": "ag-001",
-      "name": "فلتر أكوا جلوبال 7 مراحل تايواني",
-      "category": "فلاتر منزلية",
-      "price": 3500,
-      "currency": "ج.م",
-      "origin": "تايوان",
-      "warranty": "سنتان",
-      "image": "https://placehold.co/600x450/e0f2fe/0369a1?text=Filter+7+Stages",
-      "description": "نظام تنقية مياه متكامل بسبع مراحل مع خزان تخزين وحنفية ستانلس ستيل.",
-      "specs": {
-        "المراحل": "7 مراحل",
-        "الإنتاجية": "75 جالون / يوم",
-        "الضمان": "سنتان"
-      }
-    }
-  ]
-  </script>
 
   <script>
     (function () {
-      const rawData = JSON.parse(document.getElementById("catalog-data").textContent || "[]");
-      const state = {
-        category: "الكل",
-        search: "",
-        sort: "default"
-      };
+      const menuToggle = document.getElementById("menuToggle");
+      const mainNav = document.getElementById("mainNav");
+      const serviceSelect = document.getElementById("serviceSelect");
+      const bookingForm = document.getElementById("bookingForm");
+      const bookingStatus = document.getElementById("bookingStatus");
 
-      const catChipsEl = document.getElementById("catChips");
-      const searchInputEl = document.getElementById("searchInput");
-      const sortSelectEl = document.getElementById("sortSelect");
-      const gridEl = document.getElementById("productsGrid");
-      const countLabelEl = document.getElementById("countLabel");
-      const modalEl = document.getElementById("productModal");
-      const modalTitleEl = document.getElementById("modalTitle");
-      const modalBodyEl = document.getElementById("modalBody");
-      const closeModalBtn = document.getElementById("closeModal");
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mainNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
 
-      function formatPrice(val, cur) {
-        const num = Number(val) || 0;
-        return `${num.toLocaleString("ar-EG")} ${cur || ""}`.trim();
-      }
-
-      function renderCategories() {
-        const cats = ["الكل", ...new Set(rawData.map((p) => p.category).filter(Boolean))];
-        catChipsEl.innerHTML = "";
-        cats.forEach((cat) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "chip" + (state.category === cat ? " active" : "");
-          btn.textContent = cat;
-          btn.addEventListener("click", () => {
-            state.category = cat;
-            renderCategories();
-            renderProducts();
-          });
-          catChipsEl.appendChild(btn);
+        mainNav.addEventListener("click", function (event) {
+          if (event.target.tagName === "A") {
+            mainNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
         });
       }
 
-      function getFilteredProducts() {
-        const q = state.search.trim().toLowerCase();
-        let list = rawData.filter((item) => {
-          const matchCat = state.category === "الكل" || item.category === state.category;
-          if (!matchCat) return false;
-          if (!q) return true;
-          const hay = `${item.name || ""} ${item.description || ""} ${item.category || ""} ${item.origin || ""}`.toLowerCase();
-          return hay.includes(q);
+      document.querySelectorAll(".select-system").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const chosen = btn.getAttribute("data-system");
+          if (serviceSelect && chosen) {
+            serviceSelect.value = chosen;
+          }
+          const bookingSection = document.getElementById("booking");
+          if (bookingSection) {
+            bookingSection.scrollIntoView({ behavior: "smooth" });
+          }
         });
+      });
 
-        if (state.sort === "price-asc") {
-          list = [...list].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-        } else if (state.sort === "price-desc") {
-          list = [...list].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
-        }
-        return list;
-      }
+      if (bookingForm && bookingStatus) {
+        bookingForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const formData = new FormData(bookingForm);
+          const name = String(formData.get("name") || "").trim();
+          const service = String(formData.get("service") || "").trim();
 
-      function openModal(item) {
-        modalTitleEl.textContent = item.name || "تفاصيل المنتج";
-        const specsEntries = [
-          ["التصنيف", item.category],
-          ["بلد المنشأ", item.origin],
-          ["الضمان", item.warranty],
-          ...Object.entries(item.specs || {})
-        ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
-
-        const specsHtml = specsEntries
-          .map(([k, v]) => `<li><span>${escapeHtml(k)}</span><span>${escapeHtml(String(v))}</span></li>`)
-          .join("");
-
-        modalBodyEl.innerHTML = `
-          <div class="modal-img">
-            <img src="${escapeHtml(item.image || "https://placehold.co/600x450/f1f5f9/475569?text=No+Image")}" alt="${escapeHtml(item.name || "")}" />
-          </div>
-          <div>
-            <div class="price" style="margin-bottom:8px;">${escapeHtml(formatPrice(item.price, item.currency))}</div>
-            <p style="margin:0;color:var(--muted);font-size:14px;">${escapeHtml(item.description || "")}</p>
-            ${specsHtml ? `<ul class="specs">${specsHtml}</ul>` : ""}
-          </div>
-        `;
-
-        if (typeof modalEl.showModal === "function") {
-          modalEl.showModal();
-        } else {
-          modalEl.setAttribute("open", "");
-        }
-      }
-
-      function closeModal() {
-        if (typeof modalEl.close === "function") {
-          modalEl.close();
-        } else {
-          modalEl.removeAttribute("open");
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function renderProducts() {
-        const items = getFilteredProducts();
-        countLabelEl.textContent = `عدد المنتجات المعروضة: ${items.length} من ${rawData.length}`;
-        gridEl.innerHTML = "";
-
-        if (!items.length) {
-          gridEl.innerHTML = `<div class="empty">لا توجد منتجات مطابقة لخيارات البحث أو التصنيف الحالية.</div>`;
-          return;
-        }
-
-        items.forEach((item) => {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.innerHTML = `
-            <div class="thumb">
-              <img src="${escapeHtml(item.image || "https://placehold.co/600x450/f1f5f9/475569?text=No+Image")}" alt="${escapeHtml(item.name || "")}" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="meta">
-                <span class="cat-tag">${escapeHtml(item.category || "عام")}</span>
-                <span>${escapeHtml(item.origin || "")}</span>
-              </div>
-              <h3 class="title">${escapeHtml(item.name || "")}</h3>
-              <p class="desc">${escapeHtml(item.description || "")}</p>
-              <div class="card-foot">
-                <span class="price">${escapeHtml(formatPrice(item.price, item.currency))}</span>
-                <button class="btn" type="button">التفاصيل</button>
-              </div>
-            </div>
-          `;
-          card.querySelector("button").addEventListener("click", () => openModal(item));
-          gridEl.appendChild(card);
+          bookingStatus.textContent =
+            "تم استلام طلبك بنجاح يا " + name + " بخصوص (" + service + ")، وسنتواصل معك قريبًا.";
+          bookingForm.reset();
         });
       }
-
-      searchInputEl.addEventListener("input", (e) => {
-        state.search = e.target.value || "";
-        renderProducts();
-      });
-
-      sortSelectEl.addEventListener("change", (e) => {
-        state.sort = e.target.value;
-        renderProducts();
-      });
-
-      closeModalBtn.addEventListener("click", closeModal);
-      modalEl.addEventListener("click", (e) => {
-        if (e.target === modalEl) closeModal();
-      });
-
-      renderCategories();
-      renderProducts();
     })();
   </script>
 </body>
